@@ -1,4 +1,5 @@
-//Updated
+import { createRoot } from 'react-dom/client'
+
 const users = [
   { id: 1, name: 'John', age: 30 },
   { id: 2, name: 'Jane', age: 25 },
@@ -17,3 +18,6 @@ function UserList() {
   );
 }
 
+createRoot(document.getElementById('root')).render(
+  <UserList />
+)
