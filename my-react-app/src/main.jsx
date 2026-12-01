@@ -1,18 +1,17 @@
-function UserList() {
+import { createRoot } from 'react-dom/client'
+ 
+function Fruit() {
+  const x = 5;
+  let y = "Apple";
+  if (x < 10) {
+    y = "Banana";
+  }
+ 
   return (
-    <ul>
-      {users.map(user => 
-        <li key={user.id}>
-          {user.name} is {user.age} years old
-        </li>
-      )}
-    </ul>
+    <h1>{y}</h1>
   );
 }
-
+ 
 createRoot(document.getElementById('root')).render(
-  <UserList />
-)
-
-                    
-
+  <Fruit />
+);
