@@ -1,24 +1,44 @@
 import { createRoot } from 'react-dom/client'
  
-function Car() {
-
+function Son(props) {
   return (
-<h2>My favorite Bike Ninja!</h2>
-  );
-
-}
-function Garage() {
-  return (
-<>
-<h1>Who lives in my Garage?</h1>
-<Car />
-<Car />
-</>
+<div style={{background: 'lightgreen'}}>
+<h2>Son</h2>
+<div>{props.children}</div>
+</div>
   );
 }
-
-createRoot(document.getElementById('root')).render(
-<Garage />
-
-);
  
+function Daughter(props) {
+  const {brand, model} = props;
+  return (
+<div style={{background: 'lightblue'}}>
+<h2>Daughter</h2>
+<div>{props.children}</div>
+</div>
+  );
+}
+ 
+function Parent() {
+  return (
+<div>
+<h1>My two Children</h1>
+<Son>
+<p>
+          This was written in the Parent component,
+          but displayed as a part of the Son component
+</p>
+</Son>
+<Daughter>
+<p>
+          This was written in the Parent component,
+          but displayed as a part of the Daughter component
+</p>
+</Daughter>
+</div>
+  );
+}
+ 
+createRoot(document.getElementById('root')).render(
+<Parent />
+);
