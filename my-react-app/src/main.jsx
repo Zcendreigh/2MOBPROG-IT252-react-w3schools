@@ -1,18 +1,24 @@
-function UserList() {
+import { createRoot } from 'react-dom/client'
+ 
+function Car() {
+
   return (
-    <ul>
-      {users.map(user => 
-        <li key={user.id}>
-          {user.name} is {user.age} years old
-        </li>
-      )}
-    </ul>
+<h2>My favorite Bike Ninja!</h2>
+  );
+
+}
+function Garage() {
+  return (
+<>
+<h1>Who lives in my Garage?</h1>
+<Car />
+<Car />
+</>
   );
 }
 
 createRoot(document.getElementById('root')).render(
-  <UserList />
-)
+<Garage />
 
-                    
-
+);
+ 
