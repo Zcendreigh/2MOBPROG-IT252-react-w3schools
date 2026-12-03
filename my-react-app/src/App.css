@@ -7,23 +7,13 @@
   --accent: #000000;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #000000;
-    --surface: #000000;
-    --fg: #ffffff;
-    --muted: #bbbbbb;
-    --line: #333333;
-    --accent: #ffffff;
-    color-scheme: dark;
-  }
-}
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 body {
   margin: 0;
   display: block;
+  place-items: initial;
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font);
