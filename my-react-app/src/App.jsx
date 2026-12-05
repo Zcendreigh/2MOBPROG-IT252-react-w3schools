@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import Header from './Components/Header.jsx';
+import Header from './components/Header.jsx';
 
 const Home = lazy(() => import('./pages/Home.jsx'));
 const Projects = lazy(() => import('./pages/Projects.jsx'));
