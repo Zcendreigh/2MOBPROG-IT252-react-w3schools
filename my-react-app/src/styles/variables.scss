@@ -1,1 +1,119 @@
+// ==========================================================
+// variables.scss — Sass: variables, maps, mixins, loops, nesting
+// ==========================================================
+
+// ---------- Variables ----------
+$radius: 12px;
+$bp-md: 768px;
+$transition: 0.2s ease;
+
+// ---------- Map of accent colours ----------
+$accents: (
+  indigo: #6366f1,
+  teal:   #14b8a6,
+  rose:   #f43f5e,
+  amber:  #f59e0b,
+);
+
+// ---------- Mixins ----------
+@mixin respond($bp) {
+  @media (max-width: $bp) {
+    @content;
+  }
+}
+
+@mixin lift {
+  transition: transform $transition, box-shadow $transition;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+  }
+}
+
+// ---------- Loop: one rule per accent ----------
+@each $name, $color in $accents {
+  // Switches the --accent CSS variable (ThemeContext sets data-accent)
+  :root[data-accent='#{$name}'] {
+    --accent: #{$color};
+  }
+
+  // Swatch buttons in the header
+  .accent-dot--#{$name} {
+    background: $color;
+  }
+}
+
+// ---------- Buttons ----------
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.3rem;
+  border: 1px solid transparent;
+  border-radius: $radius;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter $transition, transform $transition;
+
+  &:hover {
+    filter: brightness(1.1);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &--ghost {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+
+    &:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      filter: none;
+    }
+  }
+}
+
+// ---------- Cards ----------
+.card {
+  @include lift;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: $radius;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  h3 {
+    margin: 0;
+  }
+
+  p {
+    color: var(--muted);
+    margin: 0;
+    flex: 1;
+  }
+
+  &__tags {
+    margin-top: 0.5rem;
+  }
+
+  @include respond($bp-md) {
+    padding: 1rem;
+  }
+}
 
