@@ -51,8 +51,6 @@ main {
   padding: 2.5rem 0 4rem;
 }
 
-.section { margin-top: 3rem; }
-
 .footer {
   border-top: 1px solid var(--border);
   padding: 1.5rem 0;
@@ -138,93 +136,7 @@ button[aria-label='Toggle dark mode'] {
   min-width: 4.5rem;
 }
 
-/* ---------- Projects page ---------- */
-.grid {
-  display: grid;
-  gap: 1.25rem;
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.search {
-  width: 100%;
-  max-width: 420px;
-  padding: 0.7rem 1rem;
-  border: 1px solid #111111;
-  border-radius: var(--radius);
-  background: #ffffff;
-  color: #111111;
-  font: inherit;
-}
-
-.pending { opacity: 0.55; }
-
-/* ---------- Forms and modal ---------- */
-.form { display: grid; gap: 1rem; max-width: 640px; }
-.field { display: grid; gap: 0.35rem; }
-
-.field input[type='text'],
-.field input[type='email'],
-.field select,
-.field textarea {
-  width: 100%;
-  padding: 0.7rem 0.9rem;
-  border: 1px solid #111111;
-  border-radius: var(--radius);
-  background: #ffffff;
-  color: #111111;
-  font: inherit;
-}
-
-.field--inline { display: flex; flex-wrap: wrap; gap: 1rem; border: none; padding: 0; }
-.error { color: #b00020; font-size: 0.82rem; }
-.hint { color: var(--muted); font-size: 0.8rem; }
-
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.55);
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  z-index: 1000;
-}
-
-.modal {
-  width: 100%;
-  max-width: 520px;
-  max-height: 90vh;
-  overflow: auto;
-  background: #ffffff;
-  color: #111111;
-  border: 1px solid #111111;
-  border-radius: var(--radius);
-  padding: 1.5rem;
-}
-
-.modal__header {
-  display: flex;
-  justify-content: space-between;
-  align-items: start;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-.modal__header h2 { margin: 0; }
-
-.modal__close {
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  line-height: 1;
-  cursor: pointer;
-}
-
-@media (max-width: 900px) {
-  .grid { grid-template-columns: repeat(2, 1fr); }
-}
-
 @media (max-width: 600px) {
-  .grid,
   .skill-groups { grid-template-columns: 1fr; }
   main { padding: 1.5rem 0 3rem; }
 }

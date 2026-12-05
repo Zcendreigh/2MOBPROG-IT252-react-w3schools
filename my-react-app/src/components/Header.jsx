@@ -19,9 +19,6 @@ export default function Header() {
           <NavLink to="/" end className={linkClass}>
             Home
           </NavLink>
-          <NavLink to="/projects" className={linkClass}>
-            Projects
-          </NavLink>
         </nav>
 
         <div className={styles.controls}>

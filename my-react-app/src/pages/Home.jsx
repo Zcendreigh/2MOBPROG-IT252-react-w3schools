@@ -12,7 +12,7 @@ const SKILLS = [
 export default function Home() {
   return (
     <div className="container resume">
-      <section className="resume__section resume__intro">
+      <section className="resume__section">
         <h2>About Me</h2>
         <p>
           I'm a fast learner who picks up new tools and technologies quickly. I can troubleshoot
