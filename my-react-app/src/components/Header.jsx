@@ -12,7 +12,7 @@ export default function Header() {
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
         <Link to="/" className={styles.logo}>
-          my<span>.</span>portfolio
+          Zcendreigh T. Desoloc
         </Link>
 
         <nav className={styles.nav} aria-label="Main">
@@ -51,4 +51,3 @@ export default function Header() {
     </header>
   );
 }
-
