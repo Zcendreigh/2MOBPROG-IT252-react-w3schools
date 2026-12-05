@@ -1,18 +1,14 @@
-function UserList() {
-  return (
-    <ul>
-      {users.map(user => 
-        <li key={user.id}>
-          {user.name} is {user.age} years old
-        </li>
-      )}
-    </ul>
-  );
-}
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+import { ThemeProvider } from './context/ThemeContext.jsx';
+import './styles/global.css';
+import './styles/variables.scss';
 
 createRoot(document.getElementById('root')).render(
-  <UserList />
-)
-
-                    
-
+  <StrictMode>
+    <ThemeProvider>
+      <App />
+    </ThemeProvider>
+  </StrictMode>
+);
